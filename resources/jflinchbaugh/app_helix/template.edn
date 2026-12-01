@@ -1,0 +1,11 @@
+{:description "FIXME: my new Helix web application."
+ :data-fn     [com.hjsoft.project-templates/add-base-ns]
+ :transform
+ [["src" "src/main/{{base/file}}"
+   {"app.tmpl"         "app.cljs"
+    "build_hooks.tmpl" "build_hooks.clj"
+    "core.tmpl"        "core.cljs"
+    "ui.tmpl"          "ui.cljs"}]
+  ["test" "src/test/{{base/file}}"
+   {"core_test.tmpl" "core_test.cljs"
+    "ui_test.tmpl"   "ui_test.cljs"}]]}

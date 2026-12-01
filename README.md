@@ -24,6 +24,11 @@ For a full-stack web + server application (`jflinchbaugh/app-full-stack`):
 $ clojure -Sdeps '{:deps {com.hjsoft/project-templates {:local/root "."}}}' -Tnew create :template jflinchbaugh/app-full-stack :name myusername/myfullstackapp
 $ clojure -T:project/create :template jflinchbaugh/app-full-stack :name myusername/myfullstackapp
 
+For a standalone Helix ClojureScript SPA (`jflinchbaugh/app-helix`):
+
+$ clojure -Sdeps '{:deps {com.hjsoft/project-templates {:local/root "."}}}' -Tnew create :template jflinchbaugh/app-helix :name myusername/myhelixapp
+$ clojure -T:project/create :template jflinchbaugh/app-helix :name myusername/myhelixapp
+
 For a Clay + Noj + REPL data analysis project (`jflinchbaugh/clay-repl`):
 
 $ clojure -Sdeps '{:deps {com.hjsoft/project-templates {:local/root "."}}}' -Tnew create :template jflinchbaugh/clay-repl :name myusername/myanalysis
@@ -57,6 +62,7 @@ $ clojure -T:project/create :template jflinchbaugh/app :name mycoolapp
 | `jflinchbaugh/app` | `src/com/hjsoft/my_app/core.clj` (`com.hjsoft.my-app.core`)<br>`test/com/hjsoft/my_app/core_test.clj` (`com.hjsoft.my-app.core-test`) | `src/my_app/core.clj` (`my-app.core`)<br>`test/my_app/core_test.clj` (`my-app.core-test`) | `./my-app/` |
 | `jflinchbaugh/app-web-server` | `src/com/hjsoft/my_app/core.clj` (`com.hjsoft.my-app.core`)<br>`test/com/hjsoft/my_app/core_test.clj` (`com.hjsoft.my-app.core-test`) | `src/my_app/core.clj` (`my-app.core`)<br>`test/my_app/core_test.clj` (`my-app.core-test`) | `./my-app/` |
 | `jflinchbaugh/app-full-stack` | `server/src/com/hjsoft/my_app/{server,db,logging}.clj`<br>`web/src/main/com/hjsoft/my_app/{app,core,ui,build_hooks}.*`<br>(`com.hjsoft.my-app.*`) | `server/src/my_app/{server,db,logging}.clj`<br>`web/src/main/my_app/{app,core,ui,build_hooks}.*`<br>(`my-app.*`) | `./my-app/` |
+| `jflinchbaugh/app-helix` | `src/main/com/hjsoft/my_app/{app,core,ui,build_hooks}.*`<br>(`com.hjsoft.my-app.*`) | `src/main/my_app/{app,core,ui,build_hooks}.*`<br>(`my-app.*`) | `./my-app/` |
 | `jflinchbaugh/clay-repl` | `src/com/hjsoft/my_app/core.clj` (`com.hjsoft.my-app.core`)<br>`test/com/hjsoft/my_app/core_test.clj` (`com.hjsoft.my-app.core-test`) | `src/my_app/core.clj` (`my-app.core`)<br>`test/my_app/core_test.clj` (`my-app.core-test`) | `./my-app/` |
 
 ## Testing
@@ -75,10 +81,11 @@ $ ./scripts/test-templates.sh
 $ ./scripts/test-templates.sh app
 $ ./scripts/test-templates.sh app-web-server
 $ ./scripts/test-templates.sh app-full-stack
+$ ./scripts/test-templates.sh app-helix
 $ ./scripts/test-templates.sh clay-repl
 
 Useful flags:
-- `--ci`: also run release/uberjar builds (`clojure -T:build ci` on `app-web-server`, `make build` on `app-full-stack`)
+- `--ci`: also run release/uberjar builds (`clojure -T:build ci` on `app-web-server`, `make build` on `app-full-stack`, `make release` on `app-helix`)
 - `--outdated`: also run `clojure -T:search/outdated` in each generated project
 - `--keep`: keep the temporary generated directory for inspection
 
@@ -86,6 +93,7 @@ Examples:
 
 $ ./scripts/test-templates.sh --ci app-web-server
 $ ./scripts/test-templates.sh --ci app-full-stack
+$ ./scripts/test-templates.sh --ci app-helix
 $ ./scripts/test-templates.sh --ci clay-repl
 $ ./scripts/test-templates.sh --keep app-full-stack
 $ ./scripts/test-templates.sh --outdated app-full-stack

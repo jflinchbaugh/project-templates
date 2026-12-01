@@ -19,6 +19,7 @@ Templates:
   app              Test jflinchbaugh/app
   app-web-server   Test jflinchbaugh/app-web-server
   app-full-stack   Test jflinchbaugh/app-full-stack
+  app-helix        Test jflinchbaugh/app-helix
   clay-repl        Test jflinchbaugh/clay-repl
   (defaults to running all templates when omitted)
 
@@ -53,7 +54,7 @@ while [[ $# -gt 0 ]]; do
       usage >&2
       exit 1
       ;;
-    app|app-web-server|app-full-stack|clay-repl)
+    app|app-web-server|app-full-stack|app-helix|clay-repl)
       TEMPLATES+=("$1")
       shift
       ;;
@@ -66,7 +67,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ ${#TEMPLATES[@]} -eq 0 ]]; then
-  TEMPLATES=("app" "app-web-server" "app-full-stack" "clay-repl")
+  TEMPLATES=("app" "app-web-server" "app-full-stack" "app-helix" "clay-repl")
 fi
 
 WORK_DIR="$(mktemp -d)"
@@ -308,6 +309,39 @@ test_clay_repl() {
   )
 }
 
+test_app_helix() {
+  local dir="$WORK_DIR/demo-helix"
+  echo "=== Testing jflinchbaugh/app-helix ==="
+  create_project "jflinchbaugh/app-helix" "acme/demo-helix" "$dir"
+
+  (
+    cd "$dir"
+    echo "--- Installing npm dependencies and running Helix tests ---"
+    npm install
+    npx shadow-cljs compile test
+
+    if [[ "$RUN_CI" == true ]]; then
+      echo "--- Running Helix release build (make release) ---"
+      make release
+      for f in public/js/main.js public/index.html public/sw.js; do
+        if [[ ! -f "$f" ]]; then
+          echo "ERROR: expected $f" >&2
+          exit 1
+        fi
+      done
+      if grep -q '{ts}' public/index.html || grep -q '{ts}' public/sw.js; then
+        echo "ERROR: unreplaced {ts} cache-busting token found" >&2
+        exit 1
+      fi
+      if ! grep -q '?ts=' public/index.html; then
+        echo "ERROR: expected ?ts= cache-busting param in public/index.html" >&2
+        exit 1
+      fi
+      echo "Helix release build verified."
+    fi
+  )
+}
+
 echo "=== Running project-templates test suite ==="
 (
   cd "$REPO_ROOT"
@@ -324,6 +358,9 @@ for tmpl in "${TEMPLATES[@]}"; do
       ;;
     app-full-stack)
       test_app_full_stack
+      ;;
+    app-helix)
+      test_app_helix
       ;;
     clay-repl)
       test_clay_repl

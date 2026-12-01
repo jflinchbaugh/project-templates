@@ -1,0 +1,40 @@
+(ns {{base/ns}}.ui
+  (:require [helix.core :refer [$ defnc]]
+            [helix.dom :as d]
+            [helix.hooks :as hooks]
+            [{{base/ns}}.core :as core]
+            [{{base/ns}}.version :as version]))
+
+(defnc app-root
+  "Root application component."
+  []
+  (let [[clicks set-clicks] (hooks/use-state 0)
+        on-increment (fn []
+                       (set-clicks inc))
+        badge-class (if (pos? clicks)
+                      "status-badge status-ok"
+                      "status-badge")]
+    (d/div
+     {:class "app-container"}
+     (d/header
+      {:class "app-header"}
+      (d/div
+       {:class "app-brand"}
+       (d/img {:class "app-logo"
+               :src "icon.svg"
+               :alt "{{raw-name}}"})
+       (d/h1 {:class "app-title"} "{{raw-name}}")))
+     (d/main
+      (d/section
+       {:class "card"}
+       (d/h2 {:class "card-title"} (core/format-greeting nil))
+       (d/div
+        {:class "card-body"}
+        (d/button {:class "btn btn-primary"
+                   :type "button"
+                   :on-click on-increment}
+                  "Increment")
+        (d/span {:class badge-class} (str "Clicks: " clicks)))))
+     (d/footer
+      {:class "build-info"}
+      (str "Build: " version/build-date)))))

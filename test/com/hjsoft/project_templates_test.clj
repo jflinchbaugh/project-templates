@@ -72,7 +72,29 @@
                      "dev/user.clj"
                      "notebooks/sample.clj"
                      "src/acme/demo_clay/core.clj"
-                     "test/acme/demo_clay/core_test.clj"]}])
+                     "test/acme/demo_clay/core_test.clj"]}
+   {:template 'jflinchbaugh/app-helix
+    :resource "jflinchbaugh/app_helix/template.edn"
+    :name 'acme/demo-helix
+    :dir "demo_helix"
+    :expected-files ["Makefile"
+                     "README.md"
+                     "LICENSE"
+                     ".gitignore"
+                     "package.json"
+                     "shadow-cljs.edn"
+                     "public/style.css"
+                     "public/manifest.json"
+                     "public/icon.svg"
+                     "src/html/index.html"
+                     "src/html/sw.js"
+                     "src/main/acme/demo_helix/app.cljs"
+                     "src/main/acme/demo_helix/build_hooks.clj"
+                     "src/main/acme/demo_helix/core.cljs"
+                     "src/main/acme/demo_helix/ui.cljs"
+                     "src/test/node.cljs"
+                     "src/test/acme/demo_helix/core_test.cljs"
+                     "src/test/acme/demo_helix/ui_test.cljs"]}])
 
 (defn- delete-recursively
   "Delete a directory tree rooted at f."
@@ -208,7 +230,25 @@
               "demo-clay.demo-clay"]
              ["test/demo_clay/core_test.clj"
               "(ns demo-clay.core-test"
-              "demo-clay.demo-clay"]]}])
+              "demo-clay.demo-clay"]]}
+   {:template 'jflinchbaugh/app-helix
+    :name 'demo-helix
+    :dir "demo_helix"
+    :checks [["src/main/demo_helix/app.cljs"
+              "(ns demo-helix.app"
+              "demo-helix.demo-helix"]
+             ["src/main/demo_helix/build_hooks.clj"
+              "(ns demo-helix.build-hooks"
+              "demo-helix.demo-helix"]
+             ["src/main/demo_helix/ui.cljs"
+              "(ns demo-helix.ui"
+              "demo-helix.demo-helix"]
+             ["shadow-cljs.edn"
+              "demo-helix.app/init"
+              "demo-helix.demo-helix"]
+             ["package.json"
+              "\"demo-helix\""
+              "demo-helix.demo-helix"]]}])
 
 (deftest single-word-name-templates-test
   (doseq [{:keys [template name dir checks]} single-word-templates]
