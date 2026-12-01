@@ -67,6 +67,7 @@
     :expected-files ["deps.edn"
                      "build.clj"
                      "clay.edn"
+                     ".nrepl.edn"
                      "README.md"
                      "resources/sample.txt"
                      "dev/user.clj"
