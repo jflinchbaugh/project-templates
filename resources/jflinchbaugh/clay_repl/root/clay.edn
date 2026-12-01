@@ -1,6 +1,6 @@
 {:base-source-path "notebooks"
- :source-path ["sample.clj"]
  :base-target-path "docs"
- :format [:html]
+ :format [:quarto :html]
  :show true
+ :live-reload true
  :browse true}

@@ -15,13 +15,10 @@
 
 (defn render "Render Clay notebooks to docs/." [opts]
   (let [basis (b/create-basis {})
-        expr (str "(require '[scicloj.clay.v2.api :as clay]) "
-                  "(clay/make! {:show false :browse false}) "
-                  "(System/exit 0)")
         cmds (b/java-command
               {:basis basis
                :main 'clojure.main
-               :main-args ["-e" expr]})
+               :main-args ["-m" "scicloj.clay.v2.main" "--render"]})
         {:keys [exit]} (b/process cmds)]
     (when-not (zero? exit) (throw (ex-info "Clay render failed" {}))))
   opts)

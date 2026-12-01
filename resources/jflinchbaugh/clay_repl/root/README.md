@@ -25,8 +25,6 @@ In the REPL (`user` namespace):
 Render notebooks directly from the command line:
 
 ```bash
-clojure -X:clay
-clojure -X:clay :show false :browse false
 clojure -T:build render
 ```
 
